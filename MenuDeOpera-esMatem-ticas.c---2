@@ -1,0 +1,176 @@
+ESTRUTURA
+
+main
+develop
+feature/*
+release/*
+hotfix/*
+
+📌 1. Branch Principal: main
+Contém apenas versões estáveis do projeto.
+Cada versão oficial gera uma release com tag:
+
+Exemplo:
+
+Copiar código
+v1.0.0
+v1.1.0
+v1.1.1
+A main só recebe:
+
+merges de release/*
+
+merges de hotfix/*
+
+📌 2. Branch de Desenvolvimento: develop
+
+É onde as novas funcionalidades são integradas antes de gerar uma versão oficial.
+
+Fluxo:
+
+Copiar código
+feature/* → develop → release/* → main
+Crie assim:
+
+sh
+Copiar código
+git checkout -b develop
+git push -u origin develop
+
+📌 3. Branches de Funcionalidades: feature/*
+Usadas para desenvolver cada funcionalidade isoladamente.
+
+Nome padrão:
+bash
+Copiar código
+feature/nome-da-feature
+Exemplos para seu projeto:
+
+bash
+Copiar código
+feature/calculadora-basica
+feature/tratamento-divisao-zero
+feature/switch-case
+Criar uma feature:
+sh
+Copiar código
+git checkout develop
+git checkout -b feature/calculadora-basica
+Finalizar a feature:
+sh
+Copiar código
+git checkout develop
+git merge feature/calculadora-basica
+git branch -d feature/calculadora-basica
+git push origin develop
+
+🎯 Sempre criar um Pull Request para mergear!
+
+📌 4. Branches de Release: release/*
+
+Criadas quando o projeto está pronto para uma versão final.
+
+Nome:
+arduino
+Copiar código
+release/v1.0.0
+Criar release:
+sh
+Copiar código
+git checkout develop
+git checkout -b release/v1.0.0
+Aqui você:
+
+ajusta documentação
+
+faz otimizações
+
+resolve bugs pequenos
+
+Finalizar release:
+sh
+Copiar código
+git checkout main
+git merge release/v1.0.0
+git tag -a v1.0.0 -m "Primeira versão estável"
+
+git checkout develop
+git merge release/v1.0.0
+
+git branch -d release/v1.0.0
+git push --all
+git push --tags
+📌 5. Branches de Hotfix: hotfix/*
+Criadas para corrigir erros urgentes detectados em produção (na main).
+
+Nome:
+
+bash
+Copiar código
+hotfix/correcao-divisao-zero
+Criar hotfix:
+sh
+
+Copiar código
+git checkout main
+git checkout -b hotfix/correcao-divisao-zero
+Finalizar hotfix:
+sh
+
+Copiar código
+git checkout main
+git merge hotfix/correcao-divisao-zero
+git tag -a v1.0.1 -m "Correção urgente: divisão por zero"
+
+git checkout develop
+git merge hotfix/correcao-divisao-zero
+
+git branch -d hotfix/correcao-divisao-zero
+git push --all
+git push --tags
+
+📌 6. Padrão de Commits Semânticos
+
+Use sempre:
+
+yaml
+Copiar código
+feat: descrição clara da funcionalidade
+fix: correção de bug
+docs: atualização de documentação
+refactor: melhoria sem mudar comportamento
+chore: tarefas internas
+test: adição de testes
+build: alterações no processo de build
+Exemplos específicos para seu projeto:
+
+vbnet
+Copiar código
+feat: adicionar estrutura básica da calculadora
+refactor: substituir if-else por switch-case
+fix: corrigir divisão por zero
+docs: adicionar instruções de compilação ao README
+📌 7. Fluxo visual do GitFlow
+bash
+
+Copiar código
+                feature/xyz
+                   |
+                   v
+develop -----------*-------------------
+                    \ 
+                     \------ release/v1.0.0 -----> main ----- tag v1.0.0
+                      \                           ^
+                       \                          |
+                        -------- hotfix/bug ------ 
+
+📌 8. Checklist para entregar o GitFlow
+
+✔ main criada
+✔ develop criada
+✔ 2 ou mais branches feature/*
+✔ 1 branch release/*
+✔ 1 branch hotfix/* (simular correção é permitido)
+✔ Pull Requests criados e fechados
+✔ Tags de versões criadas
+✔ Issues e milestones conectados
